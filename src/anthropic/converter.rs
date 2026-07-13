@@ -185,6 +185,11 @@ pub fn map_model(model: &str) -> Option<String> {
             Some("claude-sonnet-4.6".to_string())
         } else if model_lower.contains("4-5") || model_lower.contains("4.5") {
             Some("claude-sonnet-4.5".to_string())
+        } else if model_lower.contains("sonnet-5")
+            || model_lower.contains("sonnet5")
+            || model_lower.contains("sonnet.5")
+        {
+            Some("claude-sonnet-5".to_string())
         } else {
             None
         }
@@ -211,11 +216,12 @@ pub fn map_model(model: &str) -> Option<String> {
 ///
 /// 复用 `map_model` 的映射逻辑，确保窗口大小判断与模型映射一致。
 /// Kiro 于 2026-03-24 将 Opus 4.6 和 Sonnet 4.6 升级至 1M 上下文。
-/// 4.7 / 4.8 同 1M
+/// 4.7 / 4.8 / Sonnet 5 同 1M
 pub fn get_context_window_size(model: &str) -> i32 {
     match map_model(model) {
         Some(mapped)
             if mapped == "claude-sonnet-4.6"
+                || mapped == "claude-sonnet-5"
                 || mapped == "claude-opus-4.6"
                 || mapped == "claude-opus-4.7"
                 || mapped == "claude-opus-4.8" =>
@@ -254,6 +260,11 @@ fn native_reasoning_schema(model_id: &str) -> Option<NativeReasoningSchema> {
         "claude-opus-4.6" | "claude-sonnet-4.6" => Some(NativeReasoningSchema {
             path: NativeReasoningSchemaPath::OutputConfig,
             efforts: EFFORTS_WITHOUT_XHIGH,
+        }),
+        // Sonnet 5 exposes output_config with low/medium/high/xhigh/max.
+        "claude-sonnet-5" => Some(NativeReasoningSchema {
+            path: NativeReasoningSchemaPath::OutputConfig,
+            efforts: EFFORTS_WITH_XHIGH,
         }),
         _ => None,
     }
