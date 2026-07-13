@@ -1,0 +1,23 @@
+src/kiro/auth/idc.rs
+  s_731873db195b9e::t_6ce70e43cbeebf 38-40
+src/anthropic/converter.rs
+  s_731873db195b9e::t_4a201ab51bed7b 219,224
+  s_731873db195b9e::t_1e38f543b793cc 188-192
+  s_731873db195b9e::t_b604f33f29d7f1 264-268
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.33-trip",
+  "base_commit_sha": "77f5fc0ccbc39d37ec33809391fe6f29859facb8",
+  "prompts": {},
+  "sessions": {
+    "s_731873db195b9e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01289318-3187-44df-a394-30bfac9f8d21",
+        "model": "glm-5.2"
+      },
+      "human_author": "x_chen25 <x_chen25@trip.com>"
+    }
+  }
+}
